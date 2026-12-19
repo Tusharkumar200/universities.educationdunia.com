@@ -13,3 +13,4 @@ yarn-error.log
 /.vscode
 /themes/tlcommerce/node_modules
 /storage
+.env
