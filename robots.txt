@@ -1,0 +1,5 @@
+User-agent: *
+Disallow:
+
+
+sitemap: https://university.educationdunia.com/public/sitemap.xml
