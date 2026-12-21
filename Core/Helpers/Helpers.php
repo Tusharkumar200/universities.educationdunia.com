@@ -1837,11 +1837,24 @@ if (!function_exists('setEnv')) {
         $value = xss_clean(str_replace(' ', '', $value));
         $path = base_path('.env');
         if (file_exists($path)) {
-            file_put_contents($path, str_replace(
-                $name . '=' . env($name),
-                $name . '=' . $value,
-                file_get_contents($path)
-            ));
+            $environment = file_get_contents($path);
+            if ($environment === false) {
+                throw new \RuntimeException('Unable to read the .env file.');
+            }
+
+            $line = $name . '=' . $value;
+            $pattern = '/^' . preg_quote($name, '/') . '=.*$/m';
+            if (preg_match($pattern, $environment) === 1) {
+                $environment = preg_replace_callback($pattern, function () use ($line) {
+                    return $line;
+                }, $environment, 1);
+            } else {
+                $environment = rtrim($environment, "\r\n") . PHP_EOL . $line . PHP_EOL;
+            }
+
+            if (file_put_contents($path, $environment) === false) {
+                throw new \RuntimeException('Unable to write the .env file.');
+            }
         }
     }
 }

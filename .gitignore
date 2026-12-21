@@ -2,7 +2,7 @@
 /public/hot
 /vendor
 /vendor.incomplete
-.env
+
 .env.backup
 .phpunit.result.cache
 Homestead.json
@@ -12,5 +12,14 @@ yarn-error.log
 /.idea
 /.vscode
 /themes/tlcommerce/node_modules
-/storage
-.env
+/storage/*
+!/storage/framework/
+/storage/framework/*
+!/storage/framework/cache/
+/storage/framework/cache/*
+!/storage/framework/cache/data/
+!/storage/framework/cache/data/.gitignore
+!/storage/framework/sessions/
+!/storage/framework/sessions/.gitignore
+!/storage/framework/views/
+!/storage/framework/views/.gitignore
